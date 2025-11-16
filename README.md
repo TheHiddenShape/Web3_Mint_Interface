@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Web3 Mint Interface
+
+Minimalist web3 interface for minting ERC721 NFTs on Ethereum Mainnet and Sepolia Testnet.
+
+## Description
+
+This application allows users to connect their Web3 wallet (MetaMask, Rainbow, Coinbase Wallet, etc.) and mint ERC721 NFTs by specifying the recipient address. The interface features a visual indicator to view the active network (Mainnet or Sepolia) and tracks transaction status in real-time. It automatically adapts to the network selected in the user's wallet and uses the corresponding contract address.
+
+## Prerequisites
+
+- **Node.js** v18 or higher
+- **npm** or **pnpm** or **yarn**
+- **Web3 Wallet**: Browser extension (MetaMask, Rainbow, Coinbase Wallet, etc.)
+- **ERC721 NFT Contracts** deployed on Mainnet and/or Sepolia
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Configure environment variables:
+
+```bash
+cp .env.example .env.local
+```
+
+Edit `.env.local` with your contract addresses:
+
+```env
+NEXT_PUBLIC_NFT_CONTRACT_ADDRESS_MAINNET=0x[MAINNET_CONTRACT]
+NEXT_PUBLIC_NFT_CONTRACT_ADDRESS_SEPOLIA=0x[TESTNET_CONTRACT]
+```
+
+3. Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deployment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Vercel deployment:
 
-## Learn More
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/yourusername/web3mintinterface)
 
-To learn more about Next.js, take a look at the following resources:
+## Technologies
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Next.js 16
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+React framework with App Router for a modern and performant web application.
 
-## Deploy on Vercel
+### Viem
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Lightweight and performant TypeScript library for interacting with Ethereum. Viem provides:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Type-safe TypeScript interface for contracts
+- Optimized RPC call management
+- Utilities for handling addresses, ABI, transactions
+- Modern and lighter alternative to ethers.js
+
+### Wagmi v2
+
+React Hooks for Ethereum built on Viem.
+
+| Hook                              | Functionality                                       |
+|-----------------------------------|-----------------------------------------------------|
+| `useAccount()`                    | Wallet connection management                        |
+| `useConnect()`                    | Connect to wallets (injected, WalletConnect, etc.)  |
+| `useChainId()`                    | Active network detection                            |
+| `useWriteContract()`              | Blockchain writes                                   |
+| `useWaitForTransactionReceipt()`  | Transaction tracking                                |
+
+Wagmi also provides automatic cache and state management with React Query.
+
+## License
+
+MIT
