@@ -1,7 +1,5 @@
 # Web3 Mint Interface
 
-Minimalist web3 interface for minting ERC721 NFTs on Ethereum Mainnet and Sepolia Testnet.
-
 ## Description
 
 This application allows users to connect their Web3 wallet (MetaMask, Rainbow, Coinbase Wallet, etc.) and mint ERC721 NFTs by specifying the recipient address. The interface features a visual indicator to view the active network (Mainnet or Sepolia) and tracks transaction status in real-time. It automatically adapts to the network selected in the user's wallet and uses the corresponding contract address.
